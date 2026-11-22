@@ -55,7 +55,11 @@ fn drive_row(row: usize, pixels: &[u8; 5]) {
 pub struct LedMatrix;
 
 impl LedMatrix {
-    pub fn new() -> Self {
+    pub const fn new() -> Self {
+        Self
+    }
+
+    pub fn init(&self) {
         // we start with all rows deactivated
         blank_rows();
 
@@ -69,8 +73,10 @@ impl LedMatrix {
         for (port, pin) in COLS {
             reg_write(port + DIRSET, mask(pin));
         }
+    }
 
-        Self
+    pub fn drive_row(&self, row: usize, pixels: &[u8; 5]) {
+        drive_row(row, pixels);
     }
 
     pub fn show(&self, image: &[[u8; 5]; 5], cycles: u32) {

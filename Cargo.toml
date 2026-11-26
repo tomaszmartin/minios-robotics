@@ -14,3 +14,7 @@ opt-level = 0
 
 [profile.release]
 debug = 2
+
+[[bin]]
+test = false
+bench = false

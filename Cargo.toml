@@ -16,5 +16,6 @@ opt-level = 0
 debug = 2
 
 [[bin]]
+name = "minios-robotics"
 test = false
 bench = false
